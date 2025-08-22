@@ -65,7 +65,7 @@ lba_to_chs:
     push ax
     push dx
     xor dx, dx
-    DIV WORD [bdb_sector_per_track] ; LBA % sector_per_track + 1 = sector
+    DIV WORD [bdb_sectors_per_track] ; LBA % sector_per_track + 1 = sector
     inc dx  ; sector
 
     mov cx, dx
@@ -109,7 +109,7 @@ retry:
 
 fail_disk_read:
     mov si, read_failure
-    call print
+    call print_msg
     hlt
     jmp halt
 
@@ -124,6 +124,13 @@ disk_reset:
     ret
 
 done_read:
+    pop di
+    pop dx
+    pop cx
+    pop bx
+    pop ax
+
+    ret
 
 
 print_msg:
