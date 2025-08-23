@@ -94,7 +94,7 @@ search_kernel:
     add di, 32  ;  go to the next directory entry
     inc bx
     cmp bx, [bdb_dir_entries_count] ;   check if reached the numbers of directories that exists
-    jl seach_kernel
+    jl search_kernel
     jmp kernel_not_found
 
 
