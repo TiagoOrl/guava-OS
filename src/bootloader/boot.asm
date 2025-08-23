@@ -279,7 +279,7 @@ done_print:
     pop si
     ret
 
-boot_msg: DB 'Welcome to the GUAVA OS V1.0', 0x0D, 0x0A, 0 ; 0x0D, 0x0A are newline characters code
+boot_msg: DB 'Booting...', 0x0D, 0x0A, 0 ; 0x0D, 0x0A are newline characters code
 read_failure: DB 'Failed to read disk', 0x0D, 0x0A, 0
 file_kernel_bin DB 'KERNEL  BIN'
 msg_kernel_not_found_msg DB 'kernel.bin not found'

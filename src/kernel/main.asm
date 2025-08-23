@@ -1,12 +1,12 @@
 
 ; boot up: qemu-system-i386 -fda build/main.img
 
-org 0x7c00 ; tells the assembler to do addressing relative to this address location
+;org 0x7c00 ; tells the assembler to do addressing relative to this address location
 bits 16
 
 main:
     ; reset register values
-    mov ax, 0
+    mov ax, 0x2000
     mov ds, ax
     mov es, ax
     mov ss, ax
@@ -48,7 +48,7 @@ done_print:
     pop si
     ret
 
-boot_msg: DB 'Welcome to the GUAVA OS V1.0', 0x0D, 0x0A, 0 ; 0x0D, 0x0A are newline characters code
+boot_msg: DB 'Kernel - Welcome to the GUAVA OS V1.0', 0x0D, 0x0A, 0 ; 0x0D, 0x0A are newline characters code
 
 TIMES 510-($-$$) DB 0
 DW 0AA55h
